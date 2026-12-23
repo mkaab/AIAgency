@@ -17,8 +17,8 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['Playfair Display', 'Georgia', 'serif'],
-        display: ['Playfair Display', 'Space Grotesk', 'serif'],
+        serif: ['Instrument Serif', 'Georgia', 'serif'],
+        display: ['Instrument Serif', 'Space Grotesk', 'serif'],
       },
       backdropBlur: {
         xs: '2px',

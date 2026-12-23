@@ -1,41 +1,18 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { Parallax } from 'react-scroll-parallax'
 import MagneticButton from './MagneticButton'
 import OnboardingForm from './OnboardingForm'
 
-const liveAgentExecutions = [
-  { tool: 'NetSuite', action: '214 vendor invoices 3-way matched', time: 'Just now' },
-  { tool: 'Salesforce', action: '41 pipeline deals synced from executive calls', time: '2m ago' },
-  { tool: 'Outlook', action: '19 supplier quotes parsed & extracted', time: '5m ago' },
-  { tool: 'SAP', action: '1,380 bank ledger lines reconciled', time: '9m ago' },
-  { tool: 'Compliance', action: 'Contract deviations flagged for human review', time: '14m ago' },
-]
-
 export default function Hero() {
   const [isFormOpen, setIsFormOpen] = useState(false)
-  const [activeTaskIndex, setActiveTaskIndex] = useState(0)
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveTaskIndex((prev) => (prev + 1) % liveAgentExecutions.length)
-    }, 3500)
-    return () => clearInterval(timer)
-  }, [])
-
-  const currentTask = liveAgentExecutions[activeTaskIndex]
 
   return (
     <section id="hero" className="relative min-h-[85vh] flex items-center overflow-hidden pt-16 pb-20">
       <div className="relative mx-auto max-w-7xl px-6 md:px-8 w-full pointer-events-none">
         <div className="max-w-4xl">
           <Parallax speed={-3}>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/8 border border-blue-500/20 text-brand-blue-700 text-[11px] font-mono uppercase tracking-[0.14em] mb-6 pointer-events-auto">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-              Enterprise AI Architecture
-            </div>
-
-            <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-normal tracking-[-0.025em] leading-[1.06] text-brand-charcoal">
+            <h1 className="font-serif text-6xl sm:text-7xl md:text-[84px] lg:text-[92px] font-normal tracking-[-0.02em] leading-[1.02] text-brand-charcoal">
               <span className="block">Human Intelligence.</span>
               <em className="block font-normal italic text-[#19325a]">Augmented.</em>
             </h1>
@@ -76,42 +53,6 @@ export default function Hero() {
               See how it works
             </a>
           </div>
-
-          {/* Minimal Live Agent Activity Capsule */}
-          <div className="mt-10 pointer-events-auto">
-            <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-white/75 border border-black/8 backdrop-blur-md shadow-sm">
-              <span className="relative flex h-2 w-2 flex-shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-blue-600" />
-              </span>
-              <span className="text-[10.5px] font-mono text-brand-charcoal/50 uppercase tracking-wider flex-shrink-0">
-                Live Agent
-              </span>
-              <span className="text-black/15 font-light">|</span>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentTask.action}
-                  initial={{ opacity: 0, y: 3 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -3 }}
-                  transition={{ duration: 0.25 }}
-                  className="flex items-center gap-2 text-[12px] text-brand-charcoal/85 truncate"
-                >
-                  <span className="text-[10px] font-semibold text-brand-blue-700 bg-blue-50 border border-blue-200/80 px-1.5 py-0.2 rounded flex-shrink-0">
-                    {currentTask.tool}
-                  </span>
-                  <span className="truncate max-w-[260px] sm:max-w-none font-medium">
-                    {currentTask.action}
-                  </span>
-                  <span className="text-[10px] text-brand-charcoal/40 tabular-nums flex-shrink-0">
-                    · {currentTask.time}
-                  </span>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
         </div>
       </div>
 

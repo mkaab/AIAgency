@@ -19,10 +19,6 @@ export default function ProcessComparison() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-brand-blue-400 text-[11px] font-sans font-medium uppercase tracking-[0.16em] mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-              Workflow Architecture
-            </div>
             <h2 className="text-3xl md:text-5xl font-serif font-normal tracking-[-0.015em] text-white">
               The Real Cost of <em className="italic font-normal text-[#93c5fd]">Fragmented Work</em>
             </h2>

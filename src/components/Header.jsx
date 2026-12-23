@@ -63,8 +63,8 @@ export default function Header() {
     }, [isHome])
 
     return (
-        <header className={`fixed inset-x-0 z-50 transition-all duration-500 ease-out px-4 ${scrolled ? 'top-4' : 'top-0'}`}>
-            <div className={`mx-auto max-w-[1400px] flex items-center justify-between transition-all duration-500 ease-out ${scrolled ? 'bg-white/80 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-black/10 rounded-2xl px-6 py-4' : 'bg-transparent border border-transparent px-6 py-6'}`}>
+        <header className="fixed inset-x-0 top-4 z-50 transition-all duration-500 ease-out px-4">
+            <div className={`mx-auto max-w-[1400px] flex items-center justify-between transition-all duration-500 ease-out rounded-2xl px-6 ${scrolled ? 'bg-sky-50/75 backdrop-blur-xl shadow-[0_8px_30px_rgba(25,50,90,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] border border-sky-200/70 py-3.5' : 'bg-gradient-to-b from-sky-100/55 via-blue-50/40 to-white/35 backdrop-blur-xl shadow-[0_8px_32px_rgba(25,50,90,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] border border-sky-200/60 py-4'}`}>
                 <Link to="/" className="flex items-center gap-2">
                     {logoOk && (
                         <img
